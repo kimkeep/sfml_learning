@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
+
 // 이름 없는 namespace: 이 내부의 이름은 이 .cpp 파일에서만 보임
 // (C의 파일 범위 static과 같은 역할)
 namespace
@@ -35,11 +36,11 @@ sf::Vector2f readMoveDirection() {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) direction.x += 1.f;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) direction.y -= 1.f;  // 화면 y축은 아래가 +
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) direction.y += 1.f;
-
 	//대각선이면 길이가 sqrt(2)이므로 정규화하여 길이 1로 통일
 	//normalized()는 길이 0인 벡터에 쓰면 안됨 -> 먼저 검사
-
+	
 	if(direction != sf::Vector2f{0.f, 0.f}) direction = direction.normalized();
+	if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift)) direction *= 2.f;
 
 	return direction;
 }
