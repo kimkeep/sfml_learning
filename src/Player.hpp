@@ -6,6 +6,7 @@ class Player {
 public:
     //Constructor -> invariant
     Player(sf::Vector2f startPosition, sf::FloatRect bounds);
+    Player(sf::Vector2f startPosition, sf::FloatRect bounds, sf::Color color);
 
     // precondition: Move Input의 길이 <= 1 (정규화는 입력을 만드는 쪽에서 책임)
     // PostCondition: Invariant 유지
