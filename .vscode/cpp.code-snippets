@@ -1,0 +1,59 @@
+{
+    "Player constructor definition": {
+        "scope": "cpp",
+        "prefix": "player-ctor",
+        "body": [
+            "Player::Player(sf::Vector2f startPosition, sf::FloatRect bounds)",
+            "    : bounds_(bounds)",
+            "{",
+            "    $0",
+            "}"
+        ],
+        "description": "Insert the definition for Player's constructor"
+    },
+    "Player update definition": {
+        "scope": "cpp",
+        "prefix": "player-update",
+        "body": [
+            "void Player::update(sf::Vector2f moveInput, float dt)",
+            "{",
+            "    $0",
+            "}"
+        ],
+        "description": "Insert the definition for Player::update"
+    },
+    "Player draw definition": {
+        "scope": "cpp",
+        "prefix": "player-draw",
+        "body": [
+            "void Player::draw(sf::RenderTarget& target) const",
+            "{",
+            "    target.draw(shape_);",
+            "    $0",
+            "}"
+        ],
+        "description": "Insert the definition for Player::draw"
+    },
+    "Player getPosition definition": {
+        "scope": "cpp",
+        "prefix": "player-get-position",
+        "body": [
+            "sf::Vector2f Player::getPosition() const",
+            "{",
+            "    return shape_.getPosition();",
+            "}"
+        ],
+        "description": "Insert the definition for Player::getPosition"
+    },
+    "Player clampToBounds definition": {
+        "scope": "cpp",
+        "prefix": "player-clamp",
+        "body": [
+            "void Player::clampToBounds()",
+            "{",
+            "    $0",
+            "}"
+        ],
+        "description": "Insert the definition for Player::clampToBounds"
+    }
+}

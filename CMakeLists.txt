@@ -14,6 +14,11 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(main src/main.cpp)
+foreach(source IN ITEMS src/Game.cpp src/Player.cpp)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
+        target_sources(main PRIVATE "${source}")
+    endif()
+endforeach()
 target_compile_features(main PRIVATE cxx_std_20)   # 17 → 20
 
 if(MSVC)

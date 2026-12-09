@@ -4,3 +4,5 @@ out
 .idea
 .vs
 .vscode
+!.vscode/
+!.vscode/cpp.code-snippets
