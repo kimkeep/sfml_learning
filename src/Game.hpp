@@ -16,5 +16,5 @@ private:
     void render();
 
     sf::RenderWindow window_;
-    Player player_;
+    Player player1, player2;
 };

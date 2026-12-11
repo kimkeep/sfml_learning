@@ -20,11 +20,7 @@ Player::Player(sf::Vector2f startPosition, sf::FloatRect bounds, sf::Color color
     clampToBounds();
 }
 
-void Player::update(sf::Vector2f moveInput, float dt)
-{
-    shape_.move(moveInput * kSpeed * dt);
-    clampToBounds();
-}
+
 
 void Player::draw(sf::RenderTarget& target) const
 {
@@ -36,10 +32,18 @@ sf::Vector2f Player::getPosition() const
     return shape_.getPosition();
 }
 
+void Player::update(const PlayerInput& input, float dt) {
+    const float speed = input.sprint ? kSpeed * kSprintMultiplier : kSpeed;
+    shape_.move(input.move * speed * dt);
+    clampToBounds();
+}
+
 void Player::clampToBounds()
 {
-    shape_.setPosition({
-        std::clamp(getPosition().x, kRadius, bounds_.size.x-kRadius),
-        std::clamp(getPosition().y, kRadius, bounds_.size.y-kRadius)
-    });
+    const sf::Vector2f min = bounds_.position + sf::Vector2f{kRadius, kRadius};
+    const sf::Vector2f max = bounds_.position + bounds_.size - sf::Vector2f{kRadius, kRadius};
+
+    const sf::Vector2f p = shape_.getPosition();
+    shape_.setPosition({std::clamp(p.x, min.x, max.x),
+                        std::clamp(p.y, min.y, max.y)});
 }
